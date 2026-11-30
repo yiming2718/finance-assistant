@@ -1,6 +1,7 @@
 package com.example.finance.category;
 
 import com.example.finance.category.dto.*;
+import com.example.finance.security.CurrentUserId;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,7 +17,7 @@ public class CategoryController {
 
     @PostMapping
     public ResponseEntity<CategoryResponse> create(
-            @RequestHeader("X-User-Id") Long userId,
+            @CurrentUserId Long userId,
             @Valid @RequestBody CreateCategoryRequest req) {
         CategoryResponse created = service.create(userId, req);
         return ResponseEntity.created(ServletUriComponentsBuilder.fromCurrentRequest()
@@ -24,13 +25,13 @@ public class CategoryController {
     }
 
     @GetMapping
-    public List<CategoryResponse> list(@RequestHeader("X-User-Id") Long userId) {
+    public List<CategoryResponse> list(@CurrentUserId Long userId) {
         return service.list(userId);
     }
 
     @PutMapping("/{id}")
     public CategoryResponse update(
-            @RequestHeader("X-User-Id") Long userId,
+            @CurrentUserId Long userId,
             @PathVariable Long id,
             @Valid @RequestBody UpdateCategoryRequest req) {
         return service.update(userId, id, req);
@@ -38,7 +39,7 @@ public class CategoryController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(
-            @RequestHeader("X-User-Id") Long userId,
+            @CurrentUserId Long userId,
             @PathVariable Long id) {
         service.delete(userId, id);
         return ResponseEntity.noContent().build();   // 204

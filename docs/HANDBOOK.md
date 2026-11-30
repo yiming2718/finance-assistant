@@ -859,7 +859,7 @@ public class AccountController {
 
     @PostMapping
     public ResponseEntity<AccountResponse> create(
-            @RequestHeader(USER_HEADER) Long userId,
+            @CurrentUserId Long userId,
             @Valid @RequestBody CreateAccountRequest req) {
         AccountResponse created = service.create(userId, req);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
@@ -868,25 +868,25 @@ public class AccountController {
     }
 
     @GetMapping
-    public List<AccountResponse> list(@RequestHeader(USER_HEADER) Long userId) {
+    public List<AccountResponse> list(@CurrentUserId Long userId) {
         return service.list(userId);
     }
 
     @GetMapping("/{id}")
-    public AccountResponse get(@RequestHeader(USER_HEADER) Long userId, @PathVariable Long id) {
+    public AccountResponse get(@CurrentUserId Long userId, @PathVariable Long id) {
         return service.get(userId, id);
     }
 
     @PutMapping("/{id}")
     public AccountResponse update(
-            @RequestHeader(USER_HEADER) Long userId,
+            @CurrentUserId Long userId,
             @PathVariable Long id,
             @Valid @RequestBody UpdateAccountRequest req) {
         return service.update(userId, id, req);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@RequestHeader(USER_HEADER) Long userId, @PathVariable Long id) {
+    public ResponseEntity<Void> delete(@CurrentUserId Long userId, @PathVariable Long id) {
         service.delete(userId, id);
         return ResponseEntity.noContent().build();   // 204
     }
@@ -1140,7 +1140,7 @@ public class CategoryController {
 
     @PostMapping
     public ResponseEntity<CategoryResponse> create(
-            @RequestHeader("X-User-Id") Long userId,
+            @CurrentUserId Long userId,
             @Valid @RequestBody CreateCategoryRequest req) {
         CategoryResponse created = service.create(userId, req);
         return ResponseEntity.created(ServletUriComponentsBuilder.fromCurrentRequest()
@@ -1148,13 +1148,13 @@ public class CategoryController {
     }
 
     @GetMapping
-    public List<CategoryResponse> list(@RequestHeader("X-User-Id") Long userId) {
+    public List<CategoryResponse> list(@CurrentUserId Long userId) {
         return service.list(userId);
     }
 
     @PutMapping("/{id}")
     public CategoryResponse update(
-            @RequestHeader("X-User-Id") Long userId,
+            @CurrentUserId Long userId,
             @PathVariable Long id,
             @Valid @RequestBody UpdateCategoryRequest req) {
         return service.update(userId, id, req);
@@ -1162,7 +1162,7 @@ public class CategoryController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(
-            @RequestHeader("X-User-Id") Long userId,
+            @CurrentUserId Long userId,
             @PathVariable Long id) {
         service.delete(userId, id);
         return ResponseEntity.noContent().build();   // 204
@@ -1490,7 +1490,7 @@ public class TransactionController {
 
     @PostMapping("/transactions")
     public ResponseEntity<TransactionResponse> create(
-            @RequestHeader(USER_HEADER) Long userId,
+            @CurrentUserId Long userId,
             @Valid @RequestBody CreateTransactionRequest req) {
         TransactionResponse created = service.create(userId, req);
         return ResponseEntity.created(ServletUriComponentsBuilder.fromCurrentRequest()
@@ -1499,14 +1499,14 @@ public class TransactionController {
 
     @PostMapping("/transfers")
     public ResponseEntity<List<TransactionResponse>> transfer(
-            @RequestHeader(USER_HEADER) Long userId,
+            @CurrentUserId Long userId,
             @Valid @RequestBody CreateTransferRequest req) {
         return ResponseEntity.status(201).body(service.transfer(userId, req));
     }
 
     @GetMapping("/transactions")
     public PageResponse<TransactionResponse> search(
-            @RequestHeader(USER_HEADER) Long userId,
+            @CurrentUserId Long userId,
             @RequestParam(required = false) Long accountId,
             @RequestParam(required = false) Long categoryId,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
@@ -1517,13 +1517,13 @@ public class TransactionController {
     }
 
     @DeleteMapping("/transactions/{id}")
-    public ResponseEntity<Void> delete(@RequestHeader(USER_HEADER) Long userId, @PathVariable Long id) {
+    public ResponseEntity<Void> delete(@CurrentUserId Long userId, @PathVariable Long id) {
         service.delete(userId, id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/accounts/{accountId}/balance")
-    public BalanceResponse balance(@RequestHeader(USER_HEADER) Long userId, @PathVariable Long accountId) {
+    public BalanceResponse balance(@CurrentUserId Long userId, @PathVariable Long accountId) {
         return service.balance(userId, accountId);
     }
 }
@@ -2160,8 +2160,8 @@ public @interface CurrentUserId {}
 
 | 原本 | 改成 |
 |---|---|
-| `@RequestHeader("X-User-Id") Long userId` | `@CurrentUserId Long userId` |
-| `@RequestHeader(USER_HEADER) Long userId` | `@CurrentUserId Long userId` |
+| `@CurrentUserId Long userId` | `@CurrentUserId Long userId` |
+| `@CurrentUserId Long userId` | `@CurrentUserId Long userId` |
 | `private static final String USER_HEADER = ...` | 刪除 |
 | （新增 import） | `import com.example.finance.security.CurrentUserId;` |
 

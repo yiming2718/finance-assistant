@@ -44,7 +44,7 @@
 
 1. **S3（5.4）**
    - 新增 `security/CurrentUserId.java`
-   - 三個 Controller：`@RequestHeader(USER_HEADER) Long userId` 改成 `@CurrentUserId Long userId`，刪除 `USER_HEADER` 常數，加上 import
+   - 三個 Controller：`@CurrentUserId Long userId` 改成 `@CurrentUserId Long userId`，刪除 `USER_HEADER` 常數，加上 import
    - `AuthController`：取消 `CurrentUserId` import 與 `/me` 的註解
    - 新增 `security/OpenApiConfig.java`
    - 照 5.4 的端對端驗證 1–6 步，在 Swagger 中走一遍（第 6 步就是驗證越權問題已經修好）

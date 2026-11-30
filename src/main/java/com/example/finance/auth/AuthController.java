@@ -2,7 +2,7 @@
 package com.example.finance.auth;
 
 import com.example.finance.auth.dto.*;
-//import com.example.finance.security.CurrentUserId;
+import com.example.finance.security.CurrentUserId;
 import com.example.finance.security.TokenResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -26,8 +26,8 @@ public class AuthController {
         return authService.login(req);
     }
 
-   /* @GetMapping("/me")
+    @GetMapping("/me")
     public UserResponse me(@CurrentUserId Long userId) {
         return authService.me(userId);
-    }*/
+    }
 }

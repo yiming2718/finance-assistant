@@ -2,6 +2,7 @@ package com.example.finance.transaction;
 
 import com.example.finance.common.PageResponse;
 import com.example.finance.transaction.dto.*;
+import com.example.finance.security.CurrentUserId;
 import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
@@ -15,7 +16,7 @@ import java.util.List;
 @RequestMapping("/api/v1")
 public class TransactionController {
 
-    private static final String USER_HEADER = "X-User-Id";   // Day 5 換成 JWT
+    //private static final String USER_HEADER = "X-User-Id";
 
     private final TransactionService service;
 
@@ -23,7 +24,7 @@ public class TransactionController {
 
     @PostMapping("/transactions")
     public ResponseEntity<TransactionResponse> create(
-            @RequestHeader(USER_HEADER) Long userId,
+            @CurrentUserId Long userId,
             @Valid @RequestBody CreateTransactionRequest req) {
         TransactionResponse created = service.create(userId, req);
         return ResponseEntity.created(ServletUriComponentsBuilder.fromCurrentRequest()
@@ -32,14 +33,14 @@ public class TransactionController {
 
     @PostMapping("/transfers")
     public ResponseEntity<List<TransactionResponse>> transfer(
-            @RequestHeader(USER_HEADER) Long userId,
+            @CurrentUserId Long userId,
             @Valid @RequestBody CreateTransferRequest req) {
         return ResponseEntity.status(201).body(service.transfer(userId, req));
     }
 
     @GetMapping("/transactions")
     public PageResponse<TransactionResponse> search(
-            @RequestHeader(USER_HEADER) Long userId,
+            @CurrentUserId Long userId,
             @RequestParam(required = false) Long accountId,
             @RequestParam(required = false) Long categoryId,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
@@ -50,13 +51,13 @@ public class TransactionController {
     }
 
     @DeleteMapping("/transactions/{id}")
-    public ResponseEntity<Void> delete(@RequestHeader(USER_HEADER) Long userId, @PathVariable Long id) {
+    public ResponseEntity<Void> delete(@CurrentUserId Long userId, @PathVariable Long id) {
         service.delete(userId, id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/accounts/{accountId}/balance")
-    public BalanceResponse balance(@RequestHeader(USER_HEADER) Long userId, @PathVariable Long accountId) {
+    public BalanceResponse balance(@CurrentUserId Long userId, @PathVariable Long accountId) {
         return service.balance(userId, accountId);
     }
 }
